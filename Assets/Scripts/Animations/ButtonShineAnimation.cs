@@ -20,9 +20,9 @@ public class ButtonShineAnimation : MonoBehaviour
     {
         while (true)
         {
-            animator.SetBool("play", true);
+            animator.SetBool(AnimatorParams.play, true);
             yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
-            animator.SetBool("play", false);
+            animator.SetBool(AnimatorParams.play, false);
             yield return new WaitForSeconds(5);
         }
     }

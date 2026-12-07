@@ -16,7 +16,7 @@ public class ScoreSceneTapceFallingAnimation : MonoBehaviour
 
     private IEnumerator Fall(){
         IsAnimationPlaying = true;
-        animator.SetTrigger("Fall");
+        animator.SetTrigger(AnimatorParams.fall);
         yield return new WaitForSeconds(Random.Range(3f, 7f));
         IsAnimationPlaying = false;
     }

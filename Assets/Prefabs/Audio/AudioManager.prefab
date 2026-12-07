@@ -47,10 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   musicSource: {fileID: 1679781390065320605}
-  SFXSource: {fileID: 1004245617826130324}
-  bg_startScreen: {fileID: 8300000, guid: 92e9885b57285d74faaaae13c6886662, type: 3}
-  bg_gameScene: {fileID: 8300000, guid: e294907a201aeb04f8fdcf2f6004371c, type: 3}
-  sfx_pressStart: {fileID: 8300000, guid: 877e3abea8e61be4a93c7a2eb7ea0a68, type: 3}
+  sfxSource: {fileID: 1004245617826130324}
 --- !u!1 &1232740719610009722
 GameObject:
   m_ObjectHideFlags: 0

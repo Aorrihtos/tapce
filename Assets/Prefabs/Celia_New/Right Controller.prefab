@@ -149,10 +149,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5993722836243534603}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b381c65af4594d41ab375997df378ee, type: 3}
+  m_Script: {fileID: 11500000, guid: 0d3fd42e8f8e2c24287c9124f970ae03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  force: -10000
+  side: 1
   motorSpeed: 1000
   motorMaxTorque: 10000
 --- !u!60 &6759338230779441879

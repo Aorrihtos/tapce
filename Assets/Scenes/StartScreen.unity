@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -451,6 +450,80 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 266487757}
   m_CullTransparentMesh: 1
+--- !u!1 &355762882
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 355762886}
+  - component: {fileID: 355762885}
+  - component: {fileID: 355762884}
+  - component: {fileID: 355762883}
+  m_Layer: 0
+  m_Name: MenuManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &355762883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355762882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9799f213db8689e4ba1c2261aa6f4275, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  transitionTime: 1
+--- !u!114 &355762884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355762882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8374b8fcaa904994922a3e882f22b173, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuMusic: {fileID: 11400000, guid: 824bee7e10e8a47449f0bed5ff6a05d1, type: 2}
+  pressStartSound: {fileID: 11400000, guid: 47da9286d16fbe24e8e76b631a777de6, type: 2}
+--- !u!114 &355762885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355762882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5ecbe299594474bf4745a69303c05d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startTextAnimator: {fileID: 1576012993}
+--- !u!4 &355762886
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355762882}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.057660256, y: -0.76185596, z: -1.0298084}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &357118570
 GameObject:
   m_ObjectHideFlags: 0
@@ -947,18 +1020,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4808242983712877155, guid: 5701c57e2d4a6dc4980b603bac50a489, type: 3}
-      propertyPath: sfx_bonus
-      value: 
-      objectReference: {fileID: 8300000, guid: 463befa24be247d448ee44dea0802722, type: 3}
-    - target: {fileID: 4808242983712877155, guid: 5701c57e2d4a6dc4980b603bac50a489, type: 3}
-      propertyPath: sfx_lostBonus
-      value: 
-      objectReference: {fileID: 8300000, guid: c5f153056b0a68c47b1153215aa84913, type: 3}
-    - target: {fileID: 4808242983712877155, guid: 5701c57e2d4a6dc4980b603bac50a489, type: 3}
-      propertyPath: sfx_bonusPlaceholder
-      value: 
-      objectReference: {fileID: 8300000, guid: 463befa24be247d448ee44dea0802722, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1465,7 +1526,6 @@ GameObject:
   - component: {fileID: 1422869691}
   - component: {fileID: 1422869690}
   - component: {fileID: 1422869689}
-  - component: {fileID: 1422869692}
   m_Layer: 5
   m_Name: Panel Buttons
   m_TagString: Untagged
@@ -1557,20 +1617,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1422869687}
   m_CullTransparentMesh: 1
---- !u!114 &1422869692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1422869687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9799f213db8689e4ba1c2261aa6f4275, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  startText: {fileID: 1576012991}
-  transitionTime: 1
 --- !u!1 &1469096303
 GameObject:
   m_ObjectHideFlags: 0
@@ -1650,6 +1696,7 @@ MonoBehaviour:
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
 --- !u!114 &1469096308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1677,8 +1724,8 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1422869692}
-        m_TargetAssemblyTypeName: StartGame, Assembly-CSharp
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
         m_MethodName: LoadNextScene
         m_Mode: 0
         m_Arguments:
@@ -2160,3 +2207,4 @@ SceneRoots:
   - {fileID: 1469096306}
   - {fileID: 1265038337}
   - {fileID: 741922376}
+  - {fileID: 355762886}

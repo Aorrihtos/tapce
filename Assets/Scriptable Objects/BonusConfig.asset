@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5890755a48c4452baa35e4197eb8a6ac, type: 3}
+  m_Name: BonusConfig
+  m_EditorClassIdentifier:
+  levels:
+  - pointsRequired: 800
+    duration: 15
+  - pointsRequired: 1000
+    duration: 10
+  - pointsRequired: 2000
+    duration: 8
+  - pointsRequired: 3500
+    duration: 8
+  - pointsRequired: 5000
+    duration: 6
+  - pointsRequired: 6000
+    duration: 6
+  - pointsRequired: 9000
+    duration: 6
+  - pointsRequired: 12000
+    duration: 4
+  - pointsRequired: 17000
+    duration: 2

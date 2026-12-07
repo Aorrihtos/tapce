@@ -1,75 +1,50 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class AudioManager : MonoBehaviour
+public class AudioManager : PersistentSingleton<AudioManager>
 {
+    #region Params
+    [Header("Audio Sources")]
+    [Space(10)]
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    #endregion
 
-    [Header("----------- Audio Source -----------")]
-    [SerializeField] AudioSource musicSource;
-    [SerializeField] AudioSource SFXSource;
+    public bool IsMuted { get; private set; }
 
-    [Header("----------- Background Music -----------")]
-    public AudioClip bg_startScreen;
-    public AudioClip bg_gameScene;
-
-    [Header("----------- SFX -----------")]
-    public AudioClip sfx_pressStart;
-    public AudioClip sfx_bonus;
-    public AudioClip sfx_lostBonus;
-
-
-    public static AudioManager instance;
-    private bool _muteStatus = false;
-
-    private void Awake()
+    public void PlayMusic(SoundSO sound)
     {
+        if (sound == null) return;
 
-        if (!instance)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        AudioClip clip = sound.GetRandomClip();
+        if (clip == null) return;
 
-    }
-
-    public void PlayBackground(AudioClip clip)
-    {
+        musicSource.outputAudioMixerGroup = sound.MixerGroup;
+        musicSource.volume = sound.Volume;
         musicSource.clip = clip;
         musicSource.Play();
     }
 
-    public void PlaySFX(AudioClip clip)
+    public void PlaySFX(SoundSO sound)
     {
-        SFXSource.PlayOneShot(clip);
+        if (sound == null) return;
+
+        AudioClip clip = sound.GetRandomClip();
+        if (clip == null) return;
+
+        sfxSource.outputAudioMixerGroup = sound.MixerGroup;
+        sfxSource.pitch = sound.GetRandomPitch();
+        sfxSource.PlayOneShot(clip, sound.Volume);
     }
 
-    public void StopBackground()
+    public void StopMusic()
     {
         musicSource.Stop();
     }
 
-    public bool GetMuteStatus()
+    public void SetMuted(bool isMuted)
     {
-        return _muteStatus;
+        musicSource.mute = isMuted;
+        sfxSource.mute = isMuted;
+        IsMuted = isMuted;
     }
-
-    public void Mute()
-    {
-        musicSource.mute = true;
-        SFXSource.mute = true;
-        _muteStatus = true;
-    }
-
-    public void Unmute()
-    {
-        musicSource.mute = false;
-        SFXSource.mute = false;
-        _muteStatus = false;
-    }
-
 }

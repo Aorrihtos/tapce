@@ -4,8 +4,11 @@ using UnityEngine;
 public class MenuIdleAnimation : MonoBehaviour
 {
 
-    [SerializeField]
-    private GameObject armRight;
+    #region Params
+    [Header("Animation references")]
+    [Space(10)]
+    [SerializeField] private GameObject armRight;
+    #endregion
 
     private Animator animator;
 
@@ -37,17 +40,17 @@ public class MenuIdleAnimation : MonoBehaviour
 
     void SetBlinkAnimationFalse()
     {
-        animator.SetBool("MenuTapceBlinks", false);
+        animator.SetBool(AnimatorParams.menuTapceBlinks, false);
     }
 
     void SetIdleAnimationFalse()
     {
-        animator.SetBool("MenuTapceIdle", false);
+        animator.SetBool(AnimatorParams.menuTapceIdle, false);
     }
 
     IEnumerator ManageAnimationLoop()
     {
-        string animationName = "MenuTapceIdle";
+        int animationParam = AnimatorParams.menuTapceIdle;
 
         while (true)
         {
@@ -56,15 +59,15 @@ public class MenuIdleAnimation : MonoBehaviour
             switch (rnd.Next(2))
             {
                 case 0:
-                    animationName = "MenuTapceBlinks";
+                    animationParam = AnimatorParams.menuTapceBlinks;
                     break;
                 case 1:
-                    animationName = "MenuTapceIdle";
+                    animationParam = AnimatorParams.menuTapceIdle;
                     break;
             }
 
             yield return new WaitForSeconds(3f);
-            animator.SetBool(animationName, true);
+            animator.SetBool(animationParam, true);
         }
 
     }

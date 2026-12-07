@@ -16,7 +16,7 @@ public class LifeBallBlinkAnimation : MonoBehaviour
 
     private IEnumerator Blink(){
         IsAnimationPlaying = true;
-        animator.SetTrigger("Blink");
+        animator.SetTrigger(AnimatorParams.blink);
         yield return new WaitForSeconds(Random.Range(5f, 20f));
         IsAnimationPlaying = false;
     }

@@ -258,6 +258,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b23e889dfdc42c8498f0bcf272f85751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  firstWaypoint: {fileID: 1171325792623680131}
+  secondWaypoint: {fileID: 6838085574026725968}
+  hitFlashMaterial: {fileID: 2100000, guid: 22eea1395db04d59b2720dec2793efbd, type: 2}
+  flashDuration: 0.15
   _lives: 3
   _static: 0
   reward: 200

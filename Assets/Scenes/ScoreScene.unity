@@ -2269,6 +2269,12 @@ MonoBehaviour:
   _scoreErrorTitle: {fileID: 684801739}
   _loadingPanel: {fileID: 1413065868}
   _errorPanel: {fileID: 659962211}
+  _rankRows:
+  - {fileID: 1383416843}
+  - {fileID: 671086371}
+  - {fileID: 868957508}
+  - {fileID: 498905843}
+  - {fileID: 687344485}
 --- !u!1 &1288974776
 GameObject:
   m_ObjectHideFlags: 0
